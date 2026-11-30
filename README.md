@@ -95,6 +95,12 @@ Keeps git commit authorship honest in sandboxed / agent shells. `detect` mode re
 
 **Triggers**: 提交署名 / git 身份 / 署名检查 / commit 作者 / author check / GIT_AUTHOR / push 前核验
 
+### 🔎 scheduled-task-autopsy — Scheduled Task Forensics
+
+Diagnoses enabled-but-silent scheduled tasks with three independent evidence paths instead of trusting the task's own reporting: `commits` (repo commit timestamps prove execution), `hourly` (per-hour counts of model/tool events in app logs — idle baseline ≈240 heartbeat lines/h vs. a real-run burst; logs named by UTC date, JSON-escaped), and `mtime` (staleness of the output file). A fresh mtime + missing user report points at the delivery channel (invalid notification session → delivery_target_unavailable). Read-only bundled script.
+
+**Triggers**: 定时任务没跑 / 定时任务没产出 / 调度器坏了 / 日报没收到 / cron 没触发 / task didn't run / scheduled task silent
+
 ### 🧭 dev-mentor — Cross-Domain Learning Companion
 
 Helps experienced developers learn unfamiliar domains by building a full project from zero to production via continuous conversation. First batch: backend (TypeScript/Go/Python), databases, server deployment (Docker/Nginx/HTTPS/CI-CD), Rust systems programming. Auto-detects existing skills, uses analogies from known domains, explains technical terms on first use.
@@ -177,6 +183,7 @@ openclaw skills install english-assessment
 openclaw skills install todo-list-promax
 openclaw skills install renovation-143m
 openclaw skills install git-author-guard
+openclaw skills install scheduled-task-autopsy
 openclaw skills update --all
 ```
 
@@ -341,6 +348,12 @@ skill-creator-ProMax (generate)
 
 **触发词**：提交署名 / git 身份 / 署名检查 / commit 作者 / author check / GIT_AUTHOR / push 前核验
 
+### 🔎 scheduled-task-autopsy — 定时任务法医诊断
+
+「显示启用却没产出」的定时任务用三路独立物证定位断点，不信任任务自己的汇报：`commits`（仓库提交时间戳证明执行过）、`hourly`（应用日志按小时统计模型/工具事件——空闲基线约 240 行心跳/小时，真实运行是爆发；日志按 UTC 日期分文件、JSON 转义存储）、`mtime`（输出文件多久没更新）。mtime 新鲜但用户没收到 = 投递通道问题（通知绑定的会话失效会报 delivery_target_unavailable）。附带脚本只读。
+
+**触发词**：定时任务没跑 / 定时任务没产出 / 调度器坏了 / 日报没收到 / cron 没触发 / task didn't run / scheduled task silent
+
 ### 🧭 dev-mentor — 跨领域学习伴侣
 
 帮助有经验的开发者学习不熟悉的领域，通过连续对话从零完成项目的完整生命周期。首批支持：后端开发（TypeScript/Go/Python）、数据库、服务器部署（Docker/Nginx/HTTPS/CI-CD）、Rust 系统编程。自动识别用户已有经验，不重复教，用类比教学。专业名词自带解释，代码使用最新技术栈和最佳实践。
@@ -423,6 +436,7 @@ openclaw skills install english-assessment
 openclaw skills install todo-list-promax
 openclaw skills install renovation-143m
 openclaw skills install git-author-guard
+openclaw skills install scheduled-task-autopsy
 openclaw skills update --all
 ```
 
