@@ -101,6 +101,12 @@ Diagnoses enabled-but-silent scheduled tasks with three independent evidence pat
 
 **Triggers**: 定时任务没跑 / 定时任务没产出 / 调度器坏了 / 日报没收到 / cron 没触发 / task didn't run / scheduled task silent
 
+### 📤 feishu-doc-export — Feishu Docx → Markdown
+
+Exports Feishu docx documents (incl. wiki node auto-resolution) to Markdown or plain text via the Open API directly — no SDK, no browser login. Walks the paginated block tree and renders headings, bullet/ordered/todo lists, quotes & callouts, code fences with language tags, Markdown tables (row-major cell assembly, first row as header), inline bold/italic/code/link styles; wiki tokens resolve via get_node (docx only). Requires app credentials the doc is visible to; on 403/99991672 it stops and asks for collaborator access instead of retrying. Read-only. Verified on a real 569-block doc with zero content loss.
+
+**Triggers**: 导出飞书文档 / 飞书文档转 markdown / 读飞书文档 / feishu doc export / 飞书 wiki 导出
+
 ### 🧭 dev-mentor — Cross-Domain Learning Companion
 
 Helps experienced developers learn unfamiliar domains by building a full project from zero to production via continuous conversation. First batch: backend (TypeScript/Go/Python), databases, server deployment (Docker/Nginx/HTTPS/CI-CD), Rust systems programming. Auto-detects existing skills, uses analogies from known domains, explains technical terms on first use.
@@ -184,6 +190,7 @@ openclaw skills install todo-list-promax
 openclaw skills install renovation-143m
 openclaw skills install git-author-guard
 openclaw skills install scheduled-task-autopsy
+openclaw skills install feishu-doc-export
 openclaw skills update --all
 ```
 
@@ -354,6 +361,12 @@ skill-creator-ProMax (generate)
 
 **触发词**：定时任务没跑 / 定时任务没产出 / 调度器坏了 / 日报没收到 / cron 没触发 / task didn't run / scheduled task silent
 
+### 📤 feishu-doc-export — 飞书文档导出 Markdown
+
+把飞书 docx（含 wiki 节点自动解析）直接走 Open API 导出为 Markdown 或纯文本——不依赖 SDK、不依赖浏览器登录态。分页拉全量 block 树并渲染：标题层级、无序/有序/待办列表、引用与 callout（转 blockquote）、带语言标签的代码块、Markdown 表格（行主序组装、首行表头）、行内加粗/斜体/行内码/链接；wiki token 经 get_node 解析（仅 docx）。需要文档对该应用可见的应用凭证；403/99991672 时停下请文档所有者加协作者，不重试。脚本只读。已在真实 569 block 文档上实测零丢失。
+
+**触发词**：导出飞书文档 / 飞书文档转 markdown / 读飞书文档 / feishu doc export / 飞书 wiki 导出
+
 ### 🧭 dev-mentor — 跨领域学习伴侣
 
 帮助有经验的开发者学习不熟悉的领域，通过连续对话从零完成项目的完整生命周期。首批支持：后端开发（TypeScript/Go/Python）、数据库、服务器部署（Docker/Nginx/HTTPS/CI-CD）、Rust 系统编程。自动识别用户已有经验，不重复教，用类比教学。专业名词自带解释，代码使用最新技术栈和最佳实践。
@@ -437,6 +450,7 @@ openclaw skills install todo-list-promax
 openclaw skills install renovation-143m
 openclaw skills install git-author-guard
 openclaw skills install scheduled-task-autopsy
+openclaw skills install feishu-doc-export
 openclaw skills update --all
 ```
 
