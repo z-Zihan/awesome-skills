@@ -103,7 +103,7 @@ Diagnoses enabled-but-silent scheduled tasks with three independent evidence pat
 
 ### 📤 feishu-doc-export — Feishu Docx → Markdown
 
-Exports Feishu docx documents (incl. wiki node auto-resolution) to Markdown or plain text via the Open API directly — no SDK, no browser login. Walks the paginated block tree and renders headings, bullet/ordered/todo lists, quotes & callouts, code fences with language tags, Markdown tables (row-major cell assembly, first row as header), inline bold/italic/code/link styles; wiki tokens resolve via get_node (docx only). Requires app credentials the doc is visible to; on 403/99991672 it stops and asks for collaborator access instead of retrying. Read-only. Verified on a real 569-block doc with zero content loss.
+Exports Feishu docx documents (incl. wiki node auto-resolution; accepts full feishu URLs) to Markdown or plain text via the Open API directly — no SDK, no browser login. Walks the paginated block tree and renders headings, bullet/ordered/todo lists, quotes & callouts, code fences with language tags, Markdown tables (row-major cell assembly, first row as header), inline bold/italic/code/link styles; wiki tokens resolve via get_node (docx only). Requires app credentials the doc is visible to; on 403/99991672 it stops and asks for collaborator access instead of retrying. Read-only. Verified on a real 569-block doc with zero content loss.
 
 **Triggers**: 导出飞书文档 / 飞书文档转 markdown / 读飞书文档 / feishu doc export / 飞书 wiki 导出
 
