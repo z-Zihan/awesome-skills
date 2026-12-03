@@ -16,8 +16,10 @@ Exit codes: 0 ok, 1 API/permission error, 2 usage error.
 """
 import argparse
 import json
+import re
 import os
 import sys
+import urllib.error
 import urllib.request
 
 BASE = "https://open.feishu.cn/open-apis"
@@ -44,18 +46,36 @@ class Api:
         self.token = None
         self.app_id, self.secret = app_id, secret
 
+    @staticmethod
+    def _read(r):
+        return json.load(r)
+
     def _post(self, path, payload):
         req = urllib.request.Request(
             BASE + path, data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            try:
+                return json.load(e)
+            except Exception:
+                sys.stderr.write("HTTP %s on %s\n" % (e.code, path))
+                sys.exit(1)
 
     def _get(self, path, token):
         req = urllib.request.Request(
             BASE + path, headers={"Authorization": "Bearer " + token})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            try:
+                return json.load(e)
+            except Exception:
+                sys.stderr.write("HTTP %s on %s\n" % (e.code, path))
+                sys.exit(1)
 
     def auth(self):
         d = self._post("/auth/v3/tenant_access_token/internal",
@@ -67,6 +87,12 @@ class Api:
 
     def get(self, path):
         return self._get(path, self.token)
+
+
+def normalize_token(raw):
+    """Accept a bare token or a full feishu URL (…/docx/TOKEN or …/wiki/TOKEN)."""
+    m = re.search(r"feishu\.cn/(?:wiki|docx)/([A-Za-z0-9]+)", raw)
+    return m.group(1) if m else raw.strip()
 
 
 def resolve_doc(api, token):
@@ -275,7 +301,7 @@ def main():
 
     api = Api(app_id, secret)
     api.auth()
-    doc_id, title = resolve_doc(api, a.token)
+    doc_id, title = resolve_doc(api, normalize_token(a.token))
 
     if a.mode == "title":
         out = title + "\n"

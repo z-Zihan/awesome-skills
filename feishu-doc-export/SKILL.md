@@ -1,6 +1,6 @@
 ---
 name: feishu-doc-export
-version: "1.0.0"
+version: "1.1.0"
 homepage: https://github.com/z-Zihan/awesome-skills
 allowed-tools: Bash(python3:*), Read
 description: >
@@ -38,7 +38,7 @@ description: >
 
 ## 执行步骤
 
-1. `python3 scripts/feishu_export.py title <token> --env-file <凭证文件>` 先确认可见性。
+1. `python3 scripts/feishu_export.py title <token 或完整链接> --env-file <凭证文件>` 先确认可见性。token 也可以直接传完整飞书链接（…/docx/TOKEN 或 …/wiki/TOKEN，带查询参数也行），脚本自动提取。
 2. `python3 scripts/feishu_export.py markdown <token> -o out.md --env-file <凭证文件>` 导出 Markdown；`raw` 子命令出纯文本预览。
 3. wiki 链接先给节点 token，脚本会自动 `get_node` 解析出 obj_token（仅支持 docx 类型）。
 
@@ -50,7 +50,7 @@ Markdown 文件：H1 文档标题 + 标题树（块类型 3–11 映射 #–####
 
 - 权限不足、obj_type 非 docx（如 sheet）时明确报错退出，不猜。
 - 脚本只读：只调 token / get_node / documents / blocks 只读接口，不写文档。
-- 已知边界：图片只给占位链接； bitable/board 等非 docx 块类型按兜底文本处理；富文本中的 @提及、表情按纯文本落下。
+- 已知边界：图片只给占位链接； bitable/board 等非 docx 块类型按兜底文本处理；富文本中的 @提及、表情按纯文本落下；HTTP 非 200 会读出飞书错误体并干净退出（不抛原始 traceback）。
 
 ## 验收标准
 
