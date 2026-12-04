@@ -107,6 +107,12 @@ Exports Feishu docx documents (incl. wiki node auto-resolution; accepts full fei
 
 **Triggers**: 导出飞书文档 / 飞书文档转 markdown / 读飞书文档 / feishu doc export / 飞书 wiki 导出
 
+### 🧿 fix-dedupe — Pre-Fix Duplicate Check
+
+Before writing a fix, check whether somebody already fixed it — and how. `commits` scans ALL refs for keyword commits (fix/hotfix/patch + domain words) in the recent window; `inflight` lists candidate fixes sitting ahead of the base on unmerged branches (the usual blind spot: the fix landed on the incident branch or a feature branch, not main). Guided decision: if a standard fix already exists, do not ship a second competing mechanism — cherry-pick the original commit (keep the author) only to fill an unreached branch. Read-only; run `git fetch --all` first.
+
+**Triggers**: 修复查重 / 有没有人修过 / 重复修复 / fix dedupe / 查在途修复 / 合并前查重 / before I write a fix
+
 ### 🧭 dev-mentor — Cross-Domain Learning Companion
 
 Helps experienced developers learn unfamiliar domains by building a full project from zero to production via continuous conversation. First batch: backend (TypeScript/Go/Python), databases, server deployment (Docker/Nginx/HTTPS/CI-CD), Rust systems programming. Auto-detects existing skills, uses analogies from known domains, explains technical terms on first use.
@@ -191,6 +197,7 @@ openclaw skills install renovation-143m
 openclaw skills install git-author-guard
 openclaw skills install scheduled-task-autopsy
 openclaw skills install feishu-doc-export
+openclaw skills install fix-dedupe
 openclaw skills update --all
 ```
 
@@ -367,6 +374,12 @@ skill-creator-ProMax (generate)
 
 **触发词**：导出飞书文档 / 飞书文档转 markdown / 读飞书文档 / feishu doc export / 飞书 wiki 导出
 
+### 🧿 fix-dedupe — 写修复前的查重守卫
+
+动手写修复前，先确认「这个问题是不是已经有人修了、用什么方式修的、修在哪」。`commits` 扫全部引用的关键字提交（fix/hotfix/patch+领域词）；`inflight` 列出「超前于基线、还没合」的在途候选修复——最常见的漏网处是修复只落在出事分支或某个 feature 分支上。决策指引：标准修法已存在就不要引入第二种（只向未到达的分支 cherry-pick 原提交、保留原作者补缺口）。只读；先 `git fetch --all` 再跑。
+
+**触发词**：修复查重 / 有没有人修过 / 重复修复 / fix dedupe / 查在途修复 / 合并前查重 / before I write a fix
+
 ### 🧭 dev-mentor — 跨领域学习伴侣
 
 帮助有经验的开发者学习不熟悉的领域，通过连续对话从零完成项目的完整生命周期。首批支持：后端开发（TypeScript/Go/Python）、数据库、服务器部署（Docker/Nginx/HTTPS/CI-CD）、Rust 系统编程。自动识别用户已有经验，不重复教，用类比教学。专业名词自带解释，代码使用最新技术栈和最佳实践。
@@ -451,6 +464,7 @@ openclaw skills install renovation-143m
 openclaw skills install git-author-guard
 openclaw skills install scheduled-task-autopsy
 openclaw skills install feishu-doc-export
+openclaw skills install fix-dedupe
 openclaw skills update --all
 ```
 
