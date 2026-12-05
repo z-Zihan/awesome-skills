@@ -43,6 +43,8 @@ def cmd_commits(a):
     keywords = [k.strip() for k in a.keywords.split(",") if k.strip()]
     args = ["log", "--all", "--since=%d.days" % a.since_days, "-n", str(a.n)]
     args += grep_expr(keywords)
+    if a.author:
+        args += ["--author", a.author]
     args += ["--format=%h %ci %an %d %s"]
     lines = [l for l in git(a.repo, args).splitlines() if l.strip()]
     if lines:
@@ -103,8 +105,6 @@ def main():
     i.add_argument("--keywords", default="fix,hotfix,patch")
     i.add_argument("-n", type=int, default=20)
     args = ap.parse_args()
-    if args.mode == "commits" and args.author:
-        pass  # author filter handled by caller via --format if needed; kept simple
     {"commits": cmd_commits, "inflight": cmd_inflight}[args.mode](args)
 
 
