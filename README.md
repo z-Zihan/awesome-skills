@@ -113,6 +113,12 @@ Before writing a fix, check whether somebody already fixed it — and how. `comm
 
 **Triggers**: 修复查重 / 有没有人修过 / 重复修复 / fix dedupe / 查在途修复 / 合并前查重 / before I write a fix
 
+### 🗞️ arxiv-daily-scan — Daily arXiv Triage
+
+Fixes the daily "scan arXiv, keep only what matters" ritual into one command: fetches the newest entries in chosen categories, scores title+abstract against keyword groups (`agent,harness|scaffold,eval` — comma groups, `|` synonyms, one hit per group), dedupes against a seen-file (new ids appended automatically, version-suffix-aware), and writes a Markdown digest sorted by star score. Verified on the real API: first run scored 8/20, second run deduped 20/20. Script pre-screens only — inclusion decisions stay human.
+
+**Triggers**: arxiv 扫描 / 论文分诊 / 每日论文 / arxiv digest / 论文去重 / paper triage
+
 ### 🧭 dev-mentor — Cross-Domain Learning Companion
 
 Helps experienced developers learn unfamiliar domains by building a full project from zero to production via continuous conversation. First batch: backend (TypeScript/Go/Python), databases, server deployment (Docker/Nginx/HTTPS/CI-CD), Rust systems programming. Auto-detects existing skills, uses analogies from known domains, explains technical terms on first use.
@@ -198,6 +204,7 @@ openclaw skills install git-author-guard
 openclaw skills install scheduled-task-autopsy
 openclaw skills install feishu-doc-export
 openclaw skills install fix-dedupe
+openclaw skills install arxiv-daily-scan
 openclaw skills update --all
 ```
 
@@ -380,6 +387,12 @@ skill-creator-ProMax (generate)
 
 **触发词**：修复查重 / 有没有人修过 / 重复修复 / fix dedupe / 查在途修复 / 合并前查重 / before I write a fix
 
+### 🗞️ arxiv-daily-scan — arXiv 每日选题分诊
+
+把「每天扫 arXiv、只看相关方向」的手工流程固化成一条命令：拉取指定类目最新条目，按关键词组打分（逗号分组、`|` 同义词，命中一组 1 分），与 seen 文件去重（新 id 自动回写、按去掉版本号的编号匹配），输出按星级降序的 Markdown 摘要。真实 API 双跑验证：首跑 8/20 入选、次跑 20/20 去重。脚本只做初筛，是否纳入由人判断。
+
+**触发词**：arxiv 扫描 / 论文分诊 / 每日论文 / arxiv digest / 论文去重 / paper triage
+
 ### 🧭 dev-mentor — 跨领域学习伴侣
 
 帮助有经验的开发者学习不熟悉的领域，通过连续对话从零完成项目的完整生命周期。首批支持：后端开发（TypeScript/Go/Python）、数据库、服务器部署（Docker/Nginx/HTTPS/CI-CD）、Rust 系统编程。自动识别用户已有经验，不重复教，用类比教学。专业名词自带解释，代码使用最新技术栈和最佳实践。
@@ -465,6 +478,7 @@ openclaw skills install git-author-guard
 openclaw skills install scheduled-task-autopsy
 openclaw skills install feishu-doc-export
 openclaw skills install fix-dedupe
+openclaw skills install arxiv-daily-scan
 openclaw skills update --all
 ```
 
