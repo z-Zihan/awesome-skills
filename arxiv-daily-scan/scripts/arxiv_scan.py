@@ -7,6 +7,11 @@ API, scores title+abstract against keyword groups, drops entries already in
 a seen-file (one arXiv id per line), and writes a Markdown digest. New ids
 are appended to the seen file so the next run dedupes automatically.
 
+Sampling note: entries are sorted by submission date, so --max must cover a
+full day of submissions in the chosen categories (busy categories like
+cs.AI/cs.CL get 100+ per day — default 200 covers that; a smaller --max on a
+daily cadence silently misses older submissions of the same day).
+
 Usage:
   arxiv_scan.py --out digest.md --seen seen.txt [--categories cs.AI,cs.CL]
       [--max 40] [--keywords "agent,harness,eval"] [--exclude "survey,survey"]
@@ -66,7 +71,9 @@ def main():
     ap.add_argument("--out", required=True, help="digest output path (.md)")
     ap.add_argument("--seen", default=None, help="seen-file: one arXiv id per line")
     ap.add_argument("--categories", default="cs.AI,cs.CL")
-    ap.add_argument("--max", dest="maxi", type=int, default=40)
+    ap.add_argument("--max", dest="maxi", type=int, default=200,
+                    help="entries to fetch; must cover a full day of "
+                         "submissions in the categories (default 200)")
     ap.add_argument("--keywords", default="agent,llm,harness,safety,memory")
     ap.add_argument("--exclude", default="")
     ap.add_argument("--snippets", type=int, default=110)
