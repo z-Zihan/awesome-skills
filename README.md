@@ -115,7 +115,7 @@ Before writing a fix, check whether somebody already fixed it — and how. `comm
 
 ### 🗞️ arxiv-daily-scan — Daily arXiv Triage
 
-Fixes the daily "scan arXiv, keep only what matters" ritual into one command: fetches the newest entries in chosen categories, scores title+abstract against keyword groups (`agent,harness|scaffold,eval` — comma groups, `|` synonyms, one hit per group), dedupes against a seen-file (new ids appended automatically, version-suffix-aware), and writes a Markdown digest sorted by star score. Verified on the real API: first run scored 8/20, second run deduped 20/20. Script pre-screens only — inclusion decisions stay human.
+Fixes the daily "scan arXiv, keep only what matters" ritual into one command: fetches the newest entries in chosen categories, scores title+abstract against keyword groups (`agent,harness|scaffold,eval` — comma groups, `|` synonyms, one hit per group), dedupes against a seen-file (new ids appended automatically, version-suffix-aware), and writes a Markdown digest sorted by star score. `--max` must cover a full day of submissions in the categories (default 200) or same-day older submissions are silently missed. Verified on the real API: first run scored 8/20, second run deduped 20/20. Script pre-screens only — inclusion decisions stay human.
 
 **Triggers**: arxiv 扫描 / 论文分诊 / 每日论文 / arxiv digest / 论文去重 / paper triage
 
