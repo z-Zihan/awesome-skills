@@ -119,6 +119,12 @@ Fixes the daily "scan arXiv, keep only what matters" ritual into one command: fe
 
 **Triggers**: arxiv 扫描 / 论文分诊 / 每日论文 / arxiv digest / 论文去重 / paper triage
 
+### ⏲️ verify-date-audit — Verification Date Auditor
+
+Content repos that annotate facts with 「最后核验：YYYY-MM-DD」-style dates drift silently. Walks a Markdown tree, extracts every date-stamped verification marker, and grades staleness: per-file entry counts with oldest-age ranking, WARN beyond `--warn-days`, FAIL beyond `--fail-days` (exit 1), optional Markdown report. First real run (102 files, 54 entries) surfaced 25 overdue items — oldest 112 days. Read-only except the optional report; schedules re-verification, does not validate content.
+
+**Triggers**: 核验日期巡检 / 核验过期 / 事实过时检查 / verify dates / staleness audit / 哪些内容该重新核验
+
 ### 🧭 dev-mentor — Cross-Domain Learning Companion
 
 Helps experienced developers learn unfamiliar domains by building a full project from zero to production via continuous conversation. First batch: backend (TypeScript/Go/Python), databases, server deployment (Docker/Nginx/HTTPS/CI-CD), Rust systems programming. Auto-detects existing skills, uses analogies from known domains, explains technical terms on first use.
@@ -205,6 +211,7 @@ openclaw skills install scheduled-task-autopsy
 openclaw skills install feishu-doc-export
 openclaw skills install fix-dedupe
 openclaw skills install arxiv-daily-scan
+openclaw skills install verify-date-audit
 openclaw skills update --all
 ```
 
@@ -393,6 +400,12 @@ skill-creator-ProMax (generate)
 
 **触发词**：arxiv 扫描 / 论文分诊 / 每日论文 / arxiv digest / 论文去重 / paper triage
 
+### ⏲️ verify-date-audit — 核验日期巡检
+
+给事实标了「最后核验：YYYY-MM-DD」的内容仓库，这些日期会悄悄过期。遍历 Markdown 树提取所有带日期的核验标记，按账龄分级：每文件条目数与最老账龄排行、超 `--warn-days` 记 WARN、超 `--fail-days` 判 FAIL（退出码 1）、可选 Markdown 报告。真实仓库首跑（102 文件、54 条）即发现 25 条超期——最老 112 天。除可选报告外只读；它调度「重新核验」，不判断内容现在是否正确。
+
+**触发词**：核验日期巡检 / 核验过期 / 事实过时检查 / verify dates / staleness audit / 哪些内容该重新核验
+
 ### 🧭 dev-mentor — 跨领域学习伴侣
 
 帮助有经验的开发者学习不熟悉的领域，通过连续对话从零完成项目的完整生命周期。首批支持：后端开发（TypeScript/Go/Python）、数据库、服务器部署（Docker/Nginx/HTTPS/CI-CD）、Rust 系统编程。自动识别用户已有经验，不重复教，用类比教学。专业名词自带解释，代码使用最新技术栈和最佳实践。
@@ -479,6 +492,7 @@ openclaw skills install scheduled-task-autopsy
 openclaw skills install feishu-doc-export
 openclaw skills install fix-dedupe
 openclaw skills install arxiv-daily-scan
+openclaw skills install verify-date-audit
 openclaw skills update --all
 ```
 
