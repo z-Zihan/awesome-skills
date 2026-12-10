@@ -121,7 +121,7 @@ Fixes the daily "scan arXiv, keep only what matters" ritual into one command: fe
 
 ### ⏲️ verify-date-audit — Verification Date Auditor
 
-Content repos that annotate facts with 「最后核验：YYYY-MM-DD」-style dates drift silently. Walks a Markdown tree, extracts every date-stamped verification marker, and grades staleness: per-file entry counts with oldest-age ranking, WARN beyond `--warn-days`, FAIL beyond `--fail-days` (exit 1), optional Markdown report. First real run (102 files, 54 entries) surfaced 25 overdue items — oldest 112 days. Read-only except the optional report; schedules re-verification, does not validate content.
+Content repos that annotate facts with 「最后核验：YYYY-MM-DD」-style dates drift silently. Walks a Markdown tree, extracts every date-stamped verification marker, and grades staleness: per-file entry counts with oldest-age ranking, WARN beyond `--warn-days`, FAIL beyond `--fail-days` (exit 1), optional Markdown report. `--exclude-prefix` (e.g. `- `) separates reference-list verification dates from article-level notes — they deserve different re-check cadences. First real run (102 files, 54 entries) surfaced 25 overdue items — oldest 112 days. Read-only except the optional report; schedules re-verification, does not validate content.
 
 **Triggers**: 核验日期巡检 / 核验过期 / 事实过时检查 / verify dates / staleness audit / 哪些内容该重新核验
 
