@@ -1,6 +1,6 @@
 ---
 name: verify-date-audit
-version: "1.0.0"
+version: "1.1.0"
 homepage: https://github.com/z-Zihan/awesome-skills
 allowed-tools: Read, Grep, Glob, Bash(python3:*)
 description: >
@@ -41,7 +41,7 @@ description: >
 ## 输入
 
 - 必要：`--root` 仓库路径。
-- 可选：`--patterns` 标记词（默认「最后核验,Last verified,最后核验日期」，逗号分隔）；`--glob` 文件模式（默认 *.md）；`--warn-days`（默认 14）/`--fail-days`（默认 30）两道阈值；`--out` 可选 Markdown 报告。
+- 可选：`--patterns` 标记词（默认「最后核验,Last verified,最后核验日期」，逗号分隔）；`--glob` 文件模式（默认 *.md）；`--warn-days`（默认 14）/`--fail-days`（默认 30）两道阈值；`--exclude-prefix` 跳过特定前缀的行（如 `- `，用于把「参考资料条目的核验日期」从「文章级核验注记」里分离——两者重验节奏不同）；`--out` 可选 Markdown 报告。
 
 ## 执行步骤
 
@@ -62,6 +62,7 @@ description: >
 - 日期解析用 ISO 格式（YYYY-MM-DD）；其它格式（「2026年12月」）不识别。
 - 脚本只读；`--out` 写到指定路径，不动仓库内容。
 - 日期新不等于事实对：账龄巡检只是「该重新核验」的调度信号，不判断内容现在是否正确。
+- 同一仓库里不同类型的核验记录节奏不同：文章级注记（核对当下事实）应月度级重验，参考资料条目的核验日期（论文内容不变，核验的是「引用是否仍准确」）可以季度级——用 `--exclude-prefix` 分开跑，避免资料行的账龄淹没真正要紧的文章注记。
 
 ## 验收标准
 

@@ -47,6 +47,10 @@ def main():
     ap.add_argument("--glob", default="*.md")
     ap.add_argument("--warn-days", type=int, default=14)
     ap.add_argument("--fail-days", type=int, default=30)
+    ap.add_argument("--exclude-prefix", default=None,
+                    help="skip lines starting with this prefix, e.g. '- ' to skip "
+                         "reference-list entries whose verification dates follow a "
+                         "different (much slower) re-check cadence than article notes")
     ap.add_argument("--out", default=None, help="optional Markdown report path")
     a = ap.parse_args()
     if a.fail_days < a.warn_days:
@@ -72,6 +76,8 @@ def main():
             continue
         hits = []
         for line_no, line in enumerate(content.splitlines(), 1):
+            if a.exclude_prefix and line.lstrip().startswith(a.exclude_prefix):
+                continue
             for m in rx.finditer(line):
                 try:
                     d = dt.date.fromisoformat(m.group("date"))
