@@ -109,7 +109,7 @@ Exports Feishu docx documents (incl. wiki node auto-resolution; accepts full fei
 
 ### 🧿 fix-dedupe — Pre-Fix Duplicate Check
 
-Before writing a fix, check whether somebody already fixed it — and how. `commits` scans ALL refs for keyword commits (fix/hotfix/patch + domain words) in the recent window; `inflight` lists candidate fixes sitting ahead of the base on unmerged branches (the usual blind spot: the fix landed on the incident branch or a feature branch, not main). Guided decision: if a standard fix already exists, do not ship a second competing mechanism — cherry-pick the original commit (keep the author) only to fill an unreached branch. Read-only; run `git fetch --all` first.
+Before writing a fix, check whether somebody already fixed it — and how. `commits` scans ALL refs for keyword commits (fix/hotfix/patch + domain words) in the recent window; `inflight` lists candidate fixes sitting ahead of the base on unmerged branches (the usual blind spot: the fix landed on the incident branch or a feature branch, not main). Includes `mr_search.sh` wrapping `gh pr list --search` / `glab api merge_requests?search=` (iid, title, target branch, author). Guided decision: if a standard fix already exists, do not ship a second competing mechanism — cherry-pick the original commit (keep the author) only to fill an unreached branch. Read-only; run `git fetch --all` first.
 
 **Triggers**: 修复查重 / 有没有人修过 / 重复修复 / fix dedupe / 查在途修复 / 合并前查重 / before I write a fix
 
