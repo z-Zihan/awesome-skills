@@ -97,7 +97,7 @@ Keeps git commit authorship honest in sandboxed / agent shells. `detect` mode re
 
 ### 🔎 scheduled-task-autopsy — Scheduled Task Forensics
 
-Diagnoses enabled-but-silent scheduled tasks with three independent evidence paths instead of trusting the task's own reporting: `commits` (repo commit timestamps prove execution), `hourly` (per-hour counts of model/tool events in app logs — idle baseline ≈240 heartbeat lines/h vs. a real-run burst; logs named by UTC date, JSON-escaped), and `mtime` (staleness of the output file). A fresh mtime + missing user report points at the delivery channel (invalid notification session → delivery_target_unavailable). Read-only bundled script.
+Diagnoses enabled-but-silent scheduled tasks with three independent evidence paths instead of trusting the task's own reporting: `commits` (repo commit timestamps prove execution), `hourly` (per-hour counts of model/tool events in app logs — idle baseline ≈240 heartbeat lines/h vs. a real-run burst; logs named by UTC date, JSON-escaped; `--task-hour HH` auto-verdicts burst-vs-median for the scheduled hour), and `mtime` (staleness of the output file). A fresh mtime + missing user report points at the delivery channel (invalid notification session → delivery_target_unavailable). Read-only bundled script.
 
 **Triggers**: 定时任务没跑 / 定时任务没产出 / 调度器坏了 / 日报没收到 / cron 没触发 / task didn't run / scheduled task silent
 
