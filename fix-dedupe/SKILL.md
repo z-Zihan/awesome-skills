@@ -41,7 +41,7 @@ description: >
 1. **任务/工单层**：这个问题最早一次失败之后，有没有新的同分支任务成功？（有 → 问题可能已被修，看它的 sourceCommit 与失败任务的差）
 2. **全引用提交扫描**：`python3 scripts/fix_dedupe.py commits --repo <路径> --since-days 14 --keywords "fix,hotfix,patch,<领域词>"`
    退出码 1 = 列出了候选修复提交（hash/作者/分支/标题）。
-3. **在途分支扫描**：`python3 scripts/fix_dedupe.py inflight --repo <路径> --base origin/<基线分支>`
+3. **在途分支扫描**：`python3 scripts/fix_dedupe.py inflight --repo <路径> --base origin/<基线分支>`（大仓库建议加 `--since-days 14`：只报近 N 天的候选，久未动的陈旧分支不再制造噪音）
    列出「超前于基线、还没合」的候选修复——最常见的漏网处：修复只落在出事的分支或某个 feature 分支上，main/基线上没有。
 4. **MR/PR 搜索**（补 git 扫不到的元数据）：`bash scripts/mr_search.sh github <OWNER/REPO> "<关键词>"` 或 `bash scripts/mr_search.sh gitlab <OWNER/REPO> "<关键词>"`（内部封装 `gh pr list --search` / `glab api merge_requests?search=`，列出 iid、标题、目标分支、作者；命中退出码 1，干净 0）。
 5. **决策**：
