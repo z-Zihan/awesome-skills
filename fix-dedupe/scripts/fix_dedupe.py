@@ -61,7 +61,9 @@ def cmd_inflight(a):
     base = a.base
     # one git process over all branch-ish refs (local + remote), excluding the base
     args = ["log", "--branches", "--remotes", "--not", base,
-            "-n", "2000", "--simplify-by-decoration" if False else "--format=%h|%d|%ci|%an|%s"]
+            "-n", "2000", "--format=%h|%d|%ci|%an|%s"]
+    if a.since_days:
+        args.append("--since=%d.days" % a.since_days)
     args += grep_expr(keywords)
     lines = [l for l in git(a.repo, args).splitlines() if l.strip()]
     by_branch = {}
@@ -104,6 +106,9 @@ def main():
     i.add_argument("--base", default="origin/main")
     i.add_argument("--keywords", default="fix,hotfix,patch")
     i.add_argument("-n", type=int, default=20)
+    i.add_argument("--since-days", type=int, default=None,
+                   help="only report candidate commits newer than N days — old "
+                        "stale branches otherwise add noise to the candidate list")
     args = ap.parse_args()
     {"commits": cmd_commits, "inflight": cmd_inflight}[args.mode](args)
 
