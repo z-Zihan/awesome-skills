@@ -13,6 +13,7 @@ README 收录 / 网络边界声明),供 skill-review-pro 全库轮检使用,也�
 """
 import re
 import sys
+import os
 from pathlib import Path
 
 
@@ -117,10 +118,16 @@ def audit(root: Path) -> tuple[list[str], dict]:
         # 脚本语法机械检查:py 可编译、sh 通过 bash -n(坏语法不该等安装后才发现)
         import py_compile, subprocess
         for sf in sorted(d.glob("**/*.py")):
+            cfile = str(sf.with_suffix(".pyc.tmp"))
             try:
-                py_compile.compile(str(sf), doraise=True, cfile=str(sf.with_suffix(".pyc.tmp")))
+                py_compile.compile(str(sf), doraise=True, cfile=cfile)
             except Exception as e:
                 issues.append(f"[{sid}] Python 语法错误: {sf.relative_to(root)} ({str(e).splitlines()[-1][:70]})")
+            finally:
+                try:
+                    os.remove(cfile)
+                except OSError:
+                    pass
         for sf in sorted(d.glob("**/*.sh")):
             r = subprocess.run(["bash", "-n", str(sf)], capture_output=True, text=True)
             if r.returncode != 0:
