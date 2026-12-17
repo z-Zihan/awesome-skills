@@ -70,12 +70,14 @@ def cmd_inflight(a):
     for line in lines:
         h, dec, ci, an, subj = (line.split("|", 4) + ["", "", "", "", ""])[:5]
         refs = re.findall(r"[\w./-]+/[\w./-]+", dec)
+        # a commit can decorate several refs (merge landed on release/2.7.1
+        # while a uitest ref points at the same hash) — attribute it to the
+        # first ref only, otherwise the same fix is reported once per branch
         brs = [r for r in refs
                if not r.endswith("/HEAD") and r.split("/", 1)[-1] != base.split("/", 1)[-1]]
         if not brs:
             continue
-        for br in brs:
-            by_branch.setdefault(br, []).append((h, ci, an, subj))
+        by_branch.setdefault(brs[0], []).append((h, ci, an, subj))
     found = 0
     for br in sorted(by_branch):
         rows = by_branch[br][: a.n]
