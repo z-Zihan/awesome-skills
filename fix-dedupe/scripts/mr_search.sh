@@ -20,6 +20,22 @@ if [ "$HOST" = "github" ]; then
     fi
   done
 elif [ "$HOST" = "gitlab" ]; then
+  # --global: search all projects visible to the token (fix may live in another repo)
+  if [ "${4:-}" = "--global" ]; then
+    FOUND=1
+    for k in "${KEYS[@]}"; do
+      OUT=$(glab api "merge_requests?scope=all&state=opened&search=$k&per_page=20" 2>/dev/null) || { echo "glab error on '$k'" >&2; continue; }
+      echo "[gitlab/global] open MR(s) matching '$k':"
+      printf '%s' "$OUT" | python3 -c "
+import json,sys
+for m in json.load(sys.stdin):
+    full = m.get('references',{}).get('full') or ('%s!%s' % (m.get('project_id',''), m.get('iid','')))
+    print('  %s  %s -> %s  (%s)' % (full, m.get('title','')[:60], m.get('target_branch',''), m.get('author',{}).get('username','')))
+"
+    done
+    echo "VERDICT: matches listed above — check whether one already fixes the problem."
+    exit 1
+  fi
   ENC=$(printf '%s' "$REPO" | sed 's|/|%2F|g')
   for k in "${KEYS[@]}"; do
     OUT=$(glab api "projects/$ENC/merge_requests?state=opened&search=$k&per_page=20" 2>/dev/null) || { echo "glab error on '$k'" >&2; continue; }
