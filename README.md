@@ -131,6 +131,12 @@ For agents running in approval-required permission modes where writes outside wo
 
 **Triggers**: 审批门 / 免审批 / 写操作审批 / 无人值守超时 / approval prompt / sandbox write / rm 被拦 / 需审批模式 / 卡审批
 
+### 📦 pr-ship-flow — GitHub Squash-PR One-Command Shipping
+
+The daily "branch → push → PR → squash-merge → cleanup → back to base" chain in one command, with guards at three known failure points: agent-shell `GIT_AUTHOR_NAME/EMAIL` env vars silently hijack commit authorship (refuses to ship when branch-tip author ≠ repo identity, with a copy-pasteable fix), inline PR bodies break shell parsing (body must be a Markdown file), and post-merge the clone must return to base and fast-forward. `--dry-run` prints the sequence; needs authenticated `gh`. Validated across 30+ real squash merges.
+
+**Triggers**: 发 PR / 提交 PR 并合并 / squash 合并 / ship PR / pr 全流程 / 合并后清理 / 分支收尾 / 防作者劫持
+
 ### 🧭 dev-mentor — Cross-Domain Learning Companion
 
 Helps experienced developers learn unfamiliar domains by building a full project from zero to production via continuous conversation. First batch: backend (TypeScript/Go/Python), databases, server deployment (Docker/Nginx/HTTPS/CI-CD), Rust systems programming. Auto-detects existing skills, uses analogies from known domains, explains technical terms on first use.
@@ -219,6 +225,7 @@ openclaw skills install fix-dedupe
 openclaw skills install arxiv-daily-scan
 openclaw skills install verify-date-audit
 openclaw skills install approval-safe-ops
+openclaw skills install pr-ship-flow
 openclaw skills update --all
 ```
 
@@ -419,6 +426,12 @@ skill-creator-ProMax (generate)
 
 **触发词**：审批门 / 免审批 / 写操作审批 / 无人值守超时 / approval prompt / sandbox write / rm 被拦 / 需审批模式 / 卡审批
 
+### 📦 pr-ship-flow — GitHub squash-PR 一条命令收尾
+
+把每天重复的「分支→推送→建 PR→合并→清理→回 main」链固化成一条命令，并在三个已知翻坑点设守卫：agent shell 的 `GIT_AUTHOR_NAME/EMAIL` 环境变量**静默劫持提交作者**（分支 tip 作者 ≠ 仓库身份即拒发，附可直接复制的修复命令）、长中文正文内联传参会炸 shell（正文必须是 Markdown 文件）、合并删分支后本地停在旧分支。`--dry-run` 打印命令序列；需已认证 `gh`。30+ 次真实合并验证。
+
+**触发词**：发 PR / 提交 PR 并合并 / squash 合并 / ship PR / pr 全流程 / 合并后清理 / 分支收尾 / 防作者劫持
+
 ### 🧭 dev-mentor — 跨领域学习伴侣
 
 帮助有经验的开发者学习不熟悉的领域，通过连续对话从零完成项目的完整生命周期。首批支持：后端开发（TypeScript/Go/Python）、数据库、服务器部署（Docker/Nginx/HTTPS/CI-CD）、Rust 系统编程。自动识别用户已有经验，不重复教，用类比教学。专业名词自带解释，代码使用最新技术栈和最佳实践。
@@ -507,6 +520,7 @@ openclaw skills install fix-dedupe
 openclaw skills install arxiv-daily-scan
 openclaw skills install verify-date-audit
 openclaw skills install approval-safe-ops
+openclaw skills install pr-ship-flow
 openclaw skills update --all
 ```
 
