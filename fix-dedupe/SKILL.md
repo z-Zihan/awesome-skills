@@ -1,6 +1,6 @@
 ---
 name: fix-dedupe
-version: "1.1.0"
+version: "1.3.2"
 homepage: https://github.com/z-Zihan/awesome-skills
 allowed-tools: Bash(git log:*), Bash(git branch:*), Bash(git fetch:*), Bash(python3:*), Read, Grep
 description: >

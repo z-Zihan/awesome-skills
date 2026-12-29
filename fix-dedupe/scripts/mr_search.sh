@@ -23,7 +23,7 @@ try:
 except Exception:
     d=[]
 for m in d:
-    print('  %s#%s  %s -> %s  (%s)' % (m['repository']['nameWithOwner'], m['number'], m['title'][:60], (m.get('author') or {}).get('login',''), (m.get('author') or {}).get('login','')))
+    print('  %s#%s  %s  (%s)' % (m['repository']['nameWithOwner'], m['number'], m['title'][:70], (m.get('author') or {}).get('login','')))
 ") || { echo "gh search error on '$k'" >&2; continue; }
       if [ -n "$OUT" ]; then
         FOUND=1
