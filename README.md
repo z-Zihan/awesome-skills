@@ -133,7 +133,7 @@ For agents running in approval-required permission modes where writes outside wo
 
 ### 📦 pr-ship-flow — GitHub Squash-PR One-Command Shipping
 
-The daily "branch → push → PR → squash-merge → cleanup → back to base" chain in one command, with guards at three known failure points: agent-shell `GIT_AUTHOR_NAME/EMAIL` env vars silently hijack commit authorship (refuses to ship when branch-tip author ≠ repo identity, with a copy-pasteable fix), inline PR bodies break shell parsing (body must be a Markdown file), and post-merge the clone must return to base and fast-forward. `--dry-run` prints the sequence; needs authenticated `gh`. Validated across 30+ real squash merges.
+The daily "branch → push → PR → squash-merge → cleanup → back to base" chain in one command, with guards at three known failure points: agent-shell `GIT_AUTHOR_NAME/EMAIL` env vars silently hijack commit authorship (refuses to ship when branch-tip author ≠ repo identity, with a copy-pasteable fix), inline PR bodies break shell parsing (body must be a Markdown file), and post-merge the clone must return to base and fast-forward. A committed `.ship-author` file in the repo root declares the authorship convention so daily calls need no flags. `--dry-run` prints the sequence; needs authenticated `gh`. Validated across 30+ real squash merges.
 
 **Triggers**: 发 PR / 提交 PR 并合并 / squash 合并 / ship PR / pr 全流程 / 合并后清理 / 分支收尾 / 防作者劫持
 
